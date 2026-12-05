@@ -34,6 +34,7 @@ class LaradminLteServiceProvider extends ServiceProvider
      * @var array<string, class-string>
      */
     protected array $layoutComponents = [
+        'color-mode-init' => Layout\Scripts\ColorModeInit::class,
         'default-footer-content' => Layout\Footer\DefaultFooterContent::class,
         'favicons' => Layout\Head\Favicons::class,
         'footer' => Layout\Footer\Footer::class,

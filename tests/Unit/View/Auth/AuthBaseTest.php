@@ -4,10 +4,25 @@ namespace DFSmania\LaradminLte\Tests\Unit\View\Auth;
 
 use DFSmania\LaradminLte\Tests\TestCase;
 use DFSmania\LaradminLte\View\Auth\AuthBase;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\View\View;
 
 class AuthBaseTest extends TestCase
 {
+    public function test_auth_pages_disable_color_mode(): void
+    {
+        config([
+            'ladmin.main.layout.bootstrap_theme' => 'dark',
+        ]);
+
+        $html = Blade::render(
+            '<x-ladmin-auth-base>Content</x-ladmin-auth-base>'
+        );
+
+        $this->assertStringContainsString('data-bs-theme="dark"', $html);
+        $this->assertStringContainsString('data-lte-color-mode="off"', $html);
+    }
+
     public function test_it_defaults_to_ltr_when_rtl_is_disabled(): void
     {
         config(['ladmin.main.layout.rtl' => false]);

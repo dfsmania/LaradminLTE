@@ -268,6 +268,8 @@ The **layout** section lets you customize the overall structure and appearance o
 
 Defines the visual theme used by *Bootstrap* across the panel. Choose between `'light'` for a bright interface or `'dark'` for a darker appearance, depending on your brand or user preference.
 
+This is also the default when the [color mode toggler](/sections/config/menu#color-mode-toggler) is available: a visitor's saved `Light`, `Dark`, or `Auto` choice takes precedence in the panel. Without an available toggler, the configured value is always used.
+
 ### *compact_mode*:
 
 - Type: `bool`

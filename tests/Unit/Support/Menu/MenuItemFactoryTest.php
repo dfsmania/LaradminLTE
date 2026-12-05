@@ -33,12 +33,47 @@ class MenuItemFactoryTest extends TestCase
                 MenuPlacement::SIDEBAR
             )
         );
+
+        // Special tests for the COLOR_MODE_TOGGLER item type.
+
+        $config = [
+            'type' => MenuItemType::COLOR_MODE_TOGGLER,
+            'icon_light' => 'sun',
+            'icon_dark' => 'moon',
+            'icon_auto' => 'auto',
+        ];
+
+        $this->assertNull(
+            MenuItemFactory::createFromConfig($config, MenuPlacement::SIDEBAR)
+        );
+
+        $this->assertNull(
+            MenuItemFactory::createFromConfig(
+                $config,
+                MenuPlacement::NAVBAR_DROPDOWN
+            )
+        );
+
+        unset($config['icon_auto']);
+
+        $this->assertNull(
+            MenuItemFactory::createFromConfig($config, MenuPlacement::NAVBAR)
+        );
     }
 
     public function test_factory_builds_leaf_items_for_each_placement(): void
     {
         $items = [
             [MenuPlacement::NAVBAR, MenuItemType::DIVIDER, []],
+            [
+                MenuPlacement::NAVBAR,
+                MenuItemType::COLOR_MODE_TOGGLER,
+                [
+                    'icon_light' => 'sun',
+                    'icon_dark' => 'moon',
+                    'icon_auto' => 'auto',
+                ],
+            ],
             [
                 MenuPlacement::NAVBAR,
                 MenuItemType::FULLSCREEN_TOGGLER,

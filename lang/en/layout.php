@@ -2,6 +2,14 @@
 
 return [
 
+    // Color mode translations
+    'color_mode' => [
+        'toggle' => 'Toggle color mode',
+        'light' => 'Light',
+        'dark' => 'Dark',
+        'auto' => 'Auto',
+    ],
+
     // Footer translations
     'footer' => [
         'all_rights_reserved' => 'All rights reserved',

@@ -68,6 +68,7 @@ DFSmania\LaradminLte\Support\Menu\Enums\MenuItemType
 
 The currently available menu item types are:
 
+- `MenuItemType::COLOR_MODE_TOGGLER`: A light/dark color mode selector (navbar only).
 - `MenuItemType::DIVIDER`: A divider to separate menu sections.
 - `MenuItemType::FULLSCREEN_TOGGLER`: A special fullscreen toggle button (navbar only).
 - `MenuItemType::HEADER`: A non-clickable heading label.
@@ -75,6 +76,48 @@ The currently available menu item types are:
 - `MenuItemType::MENU`: A nested menu containing a list of submenu items.
 
 The following sections provide detailed information about the available properties for each menu item type, including usage examples and configuration options.
+
+## COLOR MODE TOGGLER
+
+The **COLOR MODE TOGGLER** adds a dropdown to the NAVBAR that lets visitors choose between `Light`, `Dark`, or `Auto` mode. The `Auto` mode follows the operating system preference and updates when it changes.
+
+The *AdminLTE* package stores the choice in the browser's `localStorage` under the key `lte-theme`. A saved choice takes precedence over the layout's [`bootstrap_theme`](/sections/config/general#bootstrap-theme) setting; without a saved choice, that setting provides the initial theme. If browser storage is blocked, the selection cannot persist across reloads, so the theme will revert to the layout's default.
+
+::: info INFO: Not Present Color Mode Toggler
+When no valid, allowed color mode toggler is present in the navbar, the *ColorMode* module from *AdminLTE* is disabled and the configured layout theme is used instead, even if a choice remains in storage.
+:::
+
+### Accepted Properties
+
+| Property                  | Type                               | Description                                               |
+|---------------------------|------------------------------------|-----------------------------------------------------------|
+| [type](#type)             | `MenuItemType::COLOR_MODE_TOGGLER` | (**Required**) Identifies the color mode selector.        |
+| icon_light                | `string`                           | (**Required**) Icon classes for `Light` mode.             |
+| icon_dark                 | `string`                           | (**Required**) Icon classes for `Dark` mode.              |
+| icon_auto                 | `string`                           | (**Required**) Icon classes for `Auto` mode.              |
+| [color](#color)           | `string`                           | (Optional) Bootstrap contextual link color.               |
+| [position](#position)     | `'left' or 'right'`                | (Optional) Position in the navbar.                        |
+| [is_allowed](#is-allowed) | `callable`                         | (Optional) Closure to conditionally display the selector. |
+
+The mode names and accessible dropdown label can be customized through the package's `layout.color_mode` translations.
+
+::: info INFO: Icon Properties
+The `icon_light`, `icon_dark`, and `icon_auto` properties are used to specify the icons displayed for the different color modes. These work similarly to the standard [icon](#icon) property, but allow you to define different icons for each state. You can use any supported icon class (such as *Bootstrap Icons* or *FontAwesome*) to customize the appearance of the toggler in all modes.
+:::
+
+### Example
+
+```php
+[
+    'type' => MenuItemType::COLOR_MODE_TOGGLER,
+    'icon_light' => 'bi bi-sun-fill',
+    'icon_dark' => 'bi bi-moon-fill',
+    'icon_auto' => 'bi bi-circle-half',
+    'position' => 'right',
+]
+```
+
+See the [AdminLTE color mode documentation](https://adminlte.io/themes/v4/docs/color-mode.html) for details on the underlying module and its events.
 
 ## DIVIDER
 

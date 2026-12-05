@@ -25,6 +25,10 @@ class MenuItemFactory
 
         // The set of menu item builders allowed for the navbar.
         MenuPlacement::NAVBAR->value => [
+            MenuItemType::COLOR_MODE_TOGGLER->value => [
+                MenuItems\Navbar\ColorModeToggler::class,
+                'createFromConfig',
+            ],
             MenuItemType::DIVIDER->value => [
                 MenuItems\Navbar\Divider::class,
                 'createFromConfig',

@@ -131,8 +131,9 @@ return [
     */
 
     'layout' => [
-        // Specifies the Bootstrap theme for the entire layout. Available
-        // options are 'light' or 'dark'.
+        // Specifies the default Bootstrap theme for the layout and auth pages.
+        // Available options are 'light' or 'dark'. When the navbar color mode
+        // toggler is available, a visitor's saved choice takes precedence.
         'bootstrap_theme' => 'light',
 
         // Whether to enable the compact mode, which reduces spacing between

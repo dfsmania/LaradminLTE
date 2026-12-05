@@ -40,6 +40,15 @@ return [
             'data-lte-toggle' => 'sidebar',
         ],
 
+        // Color mode toggler (OPTIONAL).
+        [
+            'type' => MenuItemType::COLOR_MODE_TOGGLER,
+            'icon_light' => 'bi bi-sun-fill fs-5',
+            'icon_dark' => 'bi bi-moon-fill fs-5',
+            'icon_auto' => 'bi bi-circle-half fs-5',
+            'position' => 'right',
+        ],
+
         // Fullscreen toggler (OPTIONAL).
         [
             'type' => MenuItemType::FULLSCREEN_TOGGLER,

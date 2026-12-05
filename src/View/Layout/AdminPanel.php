@@ -55,6 +55,15 @@ class AdminPanel extends Component
     public string $bootstrapTheme;
 
     /**
+     * The color mode for the layout (e.g., 'on' or 'off'). When set to 'off',
+     * the layout will not use the AdminLTE Color Mode module to switch between
+     * light and dark modes.
+     *
+     * @var string
+     */
+    public string $lteColorMode;
+
+    /**
      * The title that will be displayed on the browser's window.
      *
      * @var string
@@ -97,6 +106,7 @@ class AdminPanel extends Component
         $this->htmlDir = $this->getHtmlDir();
         $this->htmlLang = $this->getHtmlLang();
         $this->bootstrapTheme = $this->getBootstrapTheme();
+        $this->lteColorMode = $this->getLteColorMode();
         $this->title = $this->getBrowserTitle($title);
 
         // Setup the AdminLTE stylesheet file path (LTR or RTL).
@@ -154,6 +164,17 @@ class AdminPanel extends Component
         $bsTheme = config('ladmin.main.layout.bootstrap_theme', '');
 
         return in_array($bsTheme, $this->validBootstrapThemes) ? $bsTheme : '';
+    }
+
+    /**
+     * Gets the color mode for the layout. Returns 'on' if the color mode
+     * toggler is available, otherwise returns 'off'.
+     *
+     * @return string
+     */
+    protected function getLteColorMode(): string
+    {
+        return ladmin()->menu->hasColorModeToggler() ? 'on' : 'off';
     }
 
     /**

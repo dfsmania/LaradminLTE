@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ $htmlLang }}" dir="{{ $htmlDir }}" data-bs-theme="{{ $bootstrapTheme }}">
+<html lang="{{ $htmlLang }}" dir="{{ $htmlDir }}" data-bs-theme="{{ $bootstrapTheme }}" data-lte-color-mode="off">
 
     <head>
 

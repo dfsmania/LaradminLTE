@@ -9,6 +9,7 @@ namespace DFSmania\LaradminLte\Support\Menu\Enums;
  */
 enum MenuItemType: string
 {
+    case COLOR_MODE_TOGGLER = 'color-mode-toggler';
     case DIVIDER = 'divider';
     case FULLSCREEN_TOGGLER = 'fullscreen-toggler';
     case HEADER = 'header';

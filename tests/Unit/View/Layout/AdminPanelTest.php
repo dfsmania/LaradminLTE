@@ -2,12 +2,88 @@
 
 namespace DFSmania\LaradminLte\Tests\Unit\View\Layout;
 
+use DFSmania\LaradminLte\Events\BuildingMenu;
+use DFSmania\LaradminLte\Support\Menu\Enums\MenuItemType;
 use DFSmania\LaradminLte\Tests\TestCase;
 use DFSmania\LaradminLte\View\Layout\AdminPanel;
+use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Event;
 use Illuminate\View\View;
 
 class AdminPanelTest extends TestCase
 {
+    public function test_default_menu_enables_color_mode(): void
+    {
+        $html = Blade::render('<x-ladmin-panel>Content</x-ladmin-panel>');
+
+        $this->assertStringContainsString('data-lte-color-mode="on"', $html);
+        $this->assertStringContainsString('data-bs-theme-value="auto"', $html);
+    }
+
+    public function test_color_mode_follows_the_built_menu(): void
+    {
+        // Ensure the color mode toggler is added to the menu and allowed.
+
+        config([
+            'ladmin.menu.navbar' => [],
+            'ladmin.main.layout.bootstrap_theme' => 'dark',
+        ]);
+
+        Event::listen(
+            BuildingMenu::class,
+            function (BuildingMenu $event): void {
+                $event->menu['navbar'][] = [
+                    'type' => MenuItemType::COLOR_MODE_TOGGLER,
+                    'icon_light' => 'sun',
+                    'icon_dark' => 'moon',
+                    'icon_auto' => 'auto',
+                ];
+            }
+        );
+
+        // Render the panel after setting up the menu and config, then check
+        // the HTML output for the expected color mode attributes.
+
+        $html = Blade::render('<x-ladmin-panel>Content</x-ladmin-panel>');
+
+        $this->assertStringContainsString('data-lte-color-mode="on"', $html);
+        $this->assertStringContainsString('data-bs-theme-value="auto"', $html);
+    }
+
+    public function test_color_mode_is_disabled_when_toggler_is_denied(): void
+    {
+        // Ensure the color mode toggler is present but denied in the menu
+        // configuration.
+
+        config([
+            'ladmin.menu.navbar' => [
+                [
+                    'type' => MenuItemType::COLOR_MODE_TOGGLER,
+                    'icon_light' => 'sun',
+                    'icon_dark' => 'moon',
+                    'icon_auto' => 'auto',
+                    'is_allowed' => fn () => false,
+                ],
+            ],
+        ]);
+
+        $html = Blade::render('<x-ladmin-panel>Content</x-ladmin-panel>');
+
+        $this->assertStringContainsString('data-lte-color-mode="off"', $html);
+        $this->assertStringNotContainsString('data-bs-theme-value=', $html);
+    }
+
+    public function test_color_mode_initialization_is_present_with_vite(): void
+    {
+        $this->withoutVite();
+        config(['ladmin.main.vite.enabled' => true]);
+
+        $html = Blade::render('<x-ladmin-panel>Content</x-ladmin-panel>');
+
+        $this->assertStringContainsString('data-lte-color-mode="on"', $html);
+        $this->assertStringContainsString('data-bs-theme-value="auto"', $html);
+    }
+
     public function test_it_defaults_to_ltr_when_rtl_is_disabled(): void
     {
         config(['ladmin.main.layout.rtl' => false]);

@@ -4,6 +4,7 @@ namespace DFSmania\LaradminLte\Support\Menu;
 
 use DFSmania\LaradminLte\Support\Menu\Contracts\MenuItem;
 use DFSmania\LaradminLte\Support\Menu\Enums\MenuPlacement;
+use DFSmania\LaradminLte\Support\Menu\MenuItems\Navbar\ColorModeToggler;
 
 class MenuManager
 {
@@ -75,6 +76,20 @@ class MenuManager
     }
 
     /**
+     * Retrieve all the menu items to be placed in the top navigation bar,
+     * including both the left and right sections.
+     *
+     * @return MenuItem[]
+     */
+    public function getNavbarItems(): array
+    {
+        return array_merge(
+            $this->getLeftNavbarItems(),
+            $this->getRightNavbarItems()
+        );
+    }
+
+    /**
      * Retrieve the set of menu items to be placed in the sidebar menu.
      *
      * @return MenuItem[]
@@ -82,6 +97,22 @@ class MenuManager
     public function getSidebarItems(): array
     {
         return $this->items['sidebar'];
+    }
+
+    /**
+     * Determine if the top navigation bar contains a color mode toggler item.
+     *
+     * @return bool
+     */
+    public function hasColorModeToggler(): bool
+    {
+        foreach ($this->getNavbarItems() as $item) {
+            if ($item instanceof ColorModeToggler) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

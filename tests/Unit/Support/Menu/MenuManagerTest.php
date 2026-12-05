@@ -45,4 +45,46 @@ class MenuManagerTest extends TestCase
         $this->assertCount(1, $manager->getAllItems()['navbar-right']);
         $this->assertCount(1, $manager->getAllItems()['sidebar']);
     }
+
+    public function test_color_mode_detection_uses_only_valid_items(): void
+    {
+        $toggler = [
+            'type' => MenuItemType::COLOR_MODE_TOGGLER,
+            'icon_light' => 'sun',
+            'icon_dark' => 'moon',
+            'icon_auto' => 'auto',
+        ];
+
+        // Test valid toggler in navbar.
+
+        $this->assertTrue(
+            (new MenuManager(['navbar' => [$toggler]]))->hasColorModeToggler()
+        );
+
+        $this->assertTrue(
+            (new MenuManager(
+                ['navbar' => [$toggler + ['position' => 'right']]]
+            ))->hasColorModeToggler()
+        );
+
+        // Test invalid toggler in sidebar and disallowed toggler in navbar.
+
+        $this->assertFalse(
+            (new MenuManager(['sidebar' => [$toggler]]))->hasColorModeToggler()
+        );
+
+        $this->assertFalse(
+            (new MenuManager(
+                ['navbar' => [$toggler + ['is_allowed' => fn () => false]]]
+            ))->hasColorModeToggler()
+        );
+
+        // Test invalid toggler due to missing required icon.
+
+        unset($toggler['icon_dark']);
+
+        $this->assertFalse(
+            (new MenuManager(['navbar' => [$toggler]]))->hasColorModeToggler()
+        );
+    }
 }

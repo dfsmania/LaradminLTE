@@ -1,7 +1,13 @@
 <!DOCTYPE html>
-<html lang="{{ $htmlLang }}" dir="{{ $htmlDir }}" data-bs-theme="{{ $bootstrapTheme }}">
+<html lang="{{ $htmlLang }}" dir="{{ $htmlDir }}" data-bs-theme="{{ $bootstrapTheme }}"
+    data-lte-color-mode="{{ $lteColorMode }}">
 
     <head>
+
+        {{-- Color mode initialization --}}
+        @if($lteColorMode === 'on')
+            <x-ladmin-color-mode-init/>
+        @endif
 
         {{-- Primary meta tags --}}
         <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
