@@ -1,9 +1,5 @@
 # Getting Started
 
-::: danger CAUTION: Active Development
-This documentation is a work in progress. The installation steps and usage instructions may change as the package evolves. Use them as a temporary guide for testing and exploring the current development state.
-:::
-
 ## Requirements
 
 - **Laravel**: 11 or higher
@@ -18,7 +14,7 @@ Follow these steps to install **LaradminLTE** in your Laravel application.
 Use [Composer](https://getcomposer.org/) to add the package to your Laravel project:
 
 ```bash
-composer require dfsmania/laradminlte:^1.0@beta
+composer require dfsmania/laradminlte
 ```
 
 Alternatively, to install the latest development version:
