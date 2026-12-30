@@ -233,6 +233,8 @@ class MenuItemFactoryTest extends TestCase
 
     public function test_factory_applies_allow_and_active_strategies(): void
     {
+        // Test that the factory correctly applies allow and active strategies.
+
         $notAllowed = MenuItemFactory::createFromConfig([
             'type' => MenuItemType::LINK,
             'label' => 'Hidden',
@@ -249,6 +251,8 @@ class MenuItemFactoryTest extends TestCase
 
         $this->assertNull($notAllowed);
         $this->assertTrue($active->isActive());
+
+        // Test that the factory correctly applies custom active strategies.
 
         $customActive = new class implements ActiveStrategy
         {
@@ -276,7 +280,10 @@ class MenuItemFactoryTest extends TestCase
 
         $this->assertTrue($dropdownActive->isActive());
 
-        $this->assertNotNull(MenuItemFactory::createFromConfig([
+        // Test that the factory correctly applies custom allow and active
+        // strategies.
+
+        $sidebarAllowedNonActive = MenuItemFactory::createFromConfig([
             'type' => MenuItemType::LINK,
             'label' => 'Custom strategy',
             'url' => '/custom',
@@ -294,6 +301,88 @@ class MenuItemFactoryTest extends TestCase
                     return true;
                 }
             },
-        ], MenuPlacement::SIDEBAR));
+        ], MenuPlacement::SIDEBAR);
+
+        $this->assertNotNull($sidebarAllowedNonActive);
+        $this->assertFalse($sidebarAllowedNonActive->isActive());
+    }
+
+    public function test_factory_applies_cacheable_callables_after_config_export(): void
+    {
+        // Define the initial menu item configuration with cacheable callables.
+
+        $config = [
+            'type' => MenuItemType::LINK,
+            'label' => 'Hidden',
+            'url' => '/example',
+            'is_allowed' => [CacheableMenuPredicates::class, 'isAllowed'],
+            'is_active' => [CacheableMenuPredicates::class, 'isActive'],
+        ];
+
+        // Export the configuration to a temporary file to simulate Laravel's
+        // config caching.
+
+        $cache = tmpfile();
+        $this->assertNotFalse($cache);
+
+        try {
+            $contents = '<?php return '.var_export($config, true).';';
+            $this->assertSame(strlen($contents), fwrite($cache, $contents));
+            $this->assertTrue(fflush($cache));
+            $metadata = stream_get_meta_data($cache);
+            $path = $metadata['uri'] ?? throw new \RuntimeException(
+                'Temporary file URI is missing.'
+            );
+            $restored = require $path;
+        } finally {
+            fclose($cache);
+        }
+
+        // Check that the restored configuration behaves as expected with the
+        // factory.
+
+        $this->assertNull(
+            MenuItemFactory::createFromConfig($restored, MenuPlacement::SIDEBAR)
+        );
+
+        // Update the label to make the item allowed and active according to
+        // the cacheable predicates.
+
+        $restored['label'] = 'Visible';
+
+        $active = MenuItemFactory::createFromConfig(
+            $restored,
+            MenuPlacement::SIDEBAR
+        );
+
+        $this->assertNotNull($active);
+        $this->assertTrue($active->isActive());
+    }
+}
+
+/**
+ * Class containing cacheable menu predicates for testing.
+ */
+class CacheableMenuPredicates
+{
+    /**
+     * Determine if the menu item is allowed.
+     *
+     * @param  array{label: string}  $item
+     * @return bool
+     */
+    public static function isAllowed(array $item): bool
+    {
+        return $item['label'] === 'Visible';
+    }
+
+    /**
+     * Determine if the menu item is active.
+     *
+     * @return bool
+     */
+    public static function isActive(): bool
+    {
+        return true;
     }
 }

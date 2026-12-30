@@ -97,7 +97,7 @@ When no valid, allowed color mode toggler is present in the navbar, the *ColorMo
 | icon_auto                 | `string`                           | (**Required**) Icon classes for `Auto` mode.              |
 | [color](#color)           | `string`                           | (Optional) Bootstrap contextual link color.               |
 | [position](#position)     | `'left' or 'right'`                | (Optional) Position in the navbar.                        |
-| [is_allowed](#is-allowed) | `callable`                         | (Optional) Closure to conditionally display the selector. |
+| [is_allowed](#is-allowed) | `callable or AllowStrategy`        | (Optional) Predicate to conditionally show the selector.  |
 
 The mode names and accessible dropdown label can be customized through the package's `layout.color_mode` translations.
 
@@ -125,12 +125,12 @@ The **DIVIDER** type inserts a visual separator between menu items, helping to o
 
 ### Accepted Properties
 
-| Property                  | Type                    | Description                                                           |
-|---------------------------|-------------------------|-----------------------------------------------------------------------|
-| [type](#type)             | `MenuItemType::DIVIDER` | (**Required**) Identifies the item as a divider.                      |
-| [color](#color)           | `string`                | (Optional) Bootstrap contextual color (e.g., `primary`, `secondary`). |
-| [position](#position)     | `'left' or 'right'`     | (Optional) Determines placement in the NAVBAR.                        |
-| [is_allowed](#is-allowed) | `callable`              | (Optional) Closure to conditionally display the divider.              |
+| Property                  | Type                        | Description                                                           |
+|---------------------------|-----------------------------|-----------------------------------------------------------------------|
+| [type](#type)             | `MenuItemType::DIVIDER`     | (**Required**) Identifies the item as a divider.                      |
+| [color](#color)           | `string`                    | (Optional) Bootstrap contextual color (e.g., `primary`, `secondary`). |
+| [position](#position)     | `'left' or 'right'`         | (Optional) Determines placement in the NAVBAR.                        |
+| [is_allowed](#is-allowed) | `callable or AllowStrategy` | (Optional) Predicate to conditionally display the divider.            |
 
 ### Example
 
@@ -159,7 +159,7 @@ This item is useful for enhancing the user experience in data-dense admin interf
 | icon_collapse             | `string`                           | (**Required**) Icon shown when fullscreen mode is active.       |
 | [color](#color)           | `string`                           | (Optional) Bootstrap contextual color (e.g., `info`, `danger`). |
 | [position](#position)     | `'left' or 'right'`                | (Optional) Determines placement in the NAVBAR.                  |
-| [is_allowed](#is-allowed) | `callable`                         | (Optional) Closure to conditionally display the toggler.        |
+| [is_allowed](#is-allowed) | `callable or AllowStrategy`        | (Optional) Predicate to conditionally display the toggler.      |
 
 ::: info INFO: Icon Properties
 The `icon_expand` and `icon_collapse` properties are used to specify the icons displayed for expanding and collapsing the fullscreen toggler. These work similarly to the standard [icon](#icon) property, but allow you to define different icons for each state. You can use any supported icon class (such as *Bootstrap Icons* or *FontAwesome*) to customize the appearance of the toggler in both modes.
@@ -186,14 +186,14 @@ You can use headers in the SIDEBAR to categorize menu sections, or in the NAVBAR
 
 ### Accepted Properties
 
-| Property                  | Type                   | Description                                                      |
-|---------------------------|------------------------|------------------------------------------------------------------|
-| [type](#type)             | `MenuItemType::HEADER` | (**Required**) Identifies the item as a header.                  |
-| [label](#label)           | `string`               | (**Required**) Text to display as the section header.            |
-| [icon](#icon)             | `string`               | (Optional) Icon to display alongside the label.                  |
-| [color](#color)           | `string`               | (Optional) Bootstrap contextual color (e.g., `success`, `info`). |
-| [position](#position)     | `'left' or 'right'`    | (Optional) Determines placement in the NAVBAR.                   |
-| [is_allowed](#is-allowed) | `callable`             | (Optional) Closure to conditionally display the header.          |
+| Property                  | Type                        | Description                                                      |
+|---------------------------|-----------------------------|------------------------------------------------------------------|
+| [type](#type)             | `MenuItemType::HEADER`      | (**Required**) Identifies the item as a header.                  |
+| [label](#label)           | `string`                    | (**Required**) Text to display as the section header.            |
+| [icon](#icon)             | `string`                    | (Optional) Icon to display alongside the label.                  |
+| [color](#color)           | `string`                    | (Optional) Bootstrap contextual color (e.g., `success`, `info`). |
+| [position](#position)     | `'left' or 'right'`         | (Optional) Determines placement in the NAVBAR.                   |
+| [is_allowed](#is-allowed) | `callable or AllowStrategy` | (Optional) Predicate to conditionally display the header.        |
 
 ### Example
 
@@ -216,20 +216,20 @@ Links are the most commonly used menu items, ideal for directing users to differ
 
 ### Accepted Properties
 
-| Property                        | Type                         | Description                                                                              |
-|---------------------------------|------------------------------|------------------------------------------------------------------------------------------|
-| [type](#type)                   | `MenuItemType::LINK`         | (**Required**) Identifies the item as a standard link.                                   |
-| [label](#label)                 | `string`                     | (**Required** if no icon) Text to display for the link.                                  |
-| [icon](#icon)                   | `string`                     | (Optional) Icon to display alongside the label.                                          |
-| [color](#color)                 | `string`                     | (Optional) Bootstrap contextual color for the link (e.g., `warning`, `info`).            |
-| [url](#url)                     | `string`                     | (**Required** if no route) Target URL or path for the link.                              |
-| [route](#route)                 | `array`                      | (Optional) Named route definition (e.g., `['home']`).                                    |
-| [badge](#badge)                 | `string`                     | (Optional) Small text badge (e.g., notification count).                                  |
-| [badge_color](#badge-color)     | `string`                     | (Optional) Bootstrap badge color (e.g., `danger`, `success`).                            |
-| [badge_classes](#badge-classes) | `string`                     | (Optional) Additional *CSS* classes for styling the badge.                               |
-| [position](#position)           | `'left' or 'right'`          | (Optional) Determines placement in the NAVBAR.                                           |
-| [is_active](#is-active)         | `callable or ActiveStrategy` | (Optional) Closure or custom `ActiveStrategy` to control when the link is marked active. |
-| [is_allowed](#is-allowed)       | `callable`                   | (Optional) Closure to conditionally display the link.                                    |
+| Property                        | Type                         | Description                                                                   |
+|---------------------------------|------------------------------|-------------------------------------------------------------------------------|
+| [type](#type)                   | `MenuItemType::LINK`         | (**Required**) Identifies the item as a standard link.                        |
+| [label](#label)                 | `string`                     | (**Required** if no icon) Text to display for the link.                       |
+| [icon](#icon)                   | `string`                     | (Optional) Icon to display alongside the label.                               |
+| [color](#color)                 | `string`                     | (Optional) Bootstrap contextual color for the link (e.g., `warning`, `info`). |
+| [url](#url)                     | `string`                     | (**Required** if no route) Target URL or path for the link.                   |
+| [route](#route)                 | `array`                      | (Optional) Named route definition (e.g., `['home']`).                         |
+| [badge](#badge)                 | `string`                     | (Optional) Small text badge (e.g., notification count).                       |
+| [badge_color](#badge-color)     | `string`                     | (Optional) Bootstrap badge color (e.g., `danger`, `success`).                 |
+| [badge_classes](#badge-classes) | `string`                     | (Optional) Additional *CSS* classes for styling the badge.                    |
+| [position](#position)           | `'left' or 'right'`          | (Optional) Determines placement in the NAVBAR.                                |
+| [is_active](#is-active)         | `callable or ActiveStrategy` | (Optional) Predicate to control when the link is marked active.               |
+| [is_allowed](#is-allowed)       | `callable or AllowStrategy`  | (Optional) Predicate to conditionally display the link.                       |
 
 ::: info INFO: Usage Notes
 - Each link item must have at least an **icon** or a **label**.
@@ -268,14 +268,14 @@ This item type enhances navigational structure by organizing related links into 
 
 These are the set of properties shared for SIDEBAR and NAVBAR menus:
 
-| Property                  | Type                 | Description                                                      |
-|---------------------------|----------------------|------------------------------------------------------------------|
-| [type](#type)             | `MenuItemType::MENU` | (**Required**) Identifies the item as a menu container.          |
-| [label](#label)           | `string`             | (**Required** in sidebar, or when no icon in navbar) Text label. |
-| [icon](#icon)             | `string`             | (Optional) Icon to display alongside the label.                  |
-| [color](#color)           | `string`             | (Optional) Bootstrap contextual color for the parent item.       |
-| [is_allowed](#is-allowed) | `callable`           | (Optional) Closure to conditionally display the menu.            |
-| [submenu](#submenu)       | `array`              | (**Required**) Array of child menu items.                        |
+| Property                  | Type                        | Description                                                      |
+|---------------------------|-----------------------------|------------------------------------------------------------------|
+| [type](#type)             | `MenuItemType::MENU`        | (**Required**) Identifies the item as a menu container.          |
+| [label](#label)           | `string`                    | (**Required** in sidebar, or when no icon in navbar) Text label. |
+| [icon](#icon)             | `string`                    | (Optional) Icon to display alongside the label.                  |
+| [color](#color)           | `string`                    | (Optional) Bootstrap contextual color for the parent item.       |
+| [is_allowed](#is-allowed) | `callable or AllowStrategy` | (Optional) Predicate to conditionally display the menu.          |
+| [submenu](#submenu)       | `array`                     | (**Required**) Array of child menu items.                        |
 
 #### Additional for NAVBAR
 
@@ -485,14 +485,18 @@ In LaradminLTE, the **active** state is used to visually highlight the menu item
 
 By default, a link item is marked as active if its `url` or `route` matches the current request. For menu containers, the active state is automatically applied if any of their child items are active. Headers, dividers, and other non-interactive items are never marked as active.
 
-You can customize this behavior for link items using the `is_active` property. This property accepts a closure or a custom `ActiveStrategy` (see below), allowing you to define exactly when a menu item should be considered active, such as matching specific routes, query parameters, or other conditions.
+You can customize this behavior for link items using the `is_active` property. This property accepts a callable or a custom `ActiveStrategy` (see below), allowing you to define exactly when a menu item should be considered active, such as matching specific routes, query parameters, or other conditions.
 
 - **Type**: `callable | ActiveStrategy`
 - **Example**: `'is_active' => fn() => request()->is('users*')`
 
+::: warning CAUTION: Configuration Caching
+Closures in configuration files cannot be used with `php artisan config:cache`. For a cache-compatible alternative, see [Configuration Caching and Callables](#configuration-caching-and-callables).
+:::
+
 ::: details Example 1: Using a *Callable* with the Menu Config Array
 
-You can define the `is_active` property as a closure that receives the **menu item’s configuration array** as its argument. This gives you flexibility to use any property of the menu item for your custom logic. For example, you might want to mark the item as active if the current request matches the item's URL or a related pattern:
+You can define the `is_active` property as a callable that receives the **menu item’s configuration array** as its argument. This gives you flexibility to use any property of the menu item for your custom logic. For example, you might want to mark the item as active if the current request matches the item's URL or a related pattern:
 
 ```php
 [
@@ -567,12 +571,16 @@ This approach ensures only the relevant menu item is marked as active based on t
 
 ### *is_allowed*
 
-The `is_allowed` property lets you specify a closure that determines whether a menu item should be visible. This is typically used for role-based access control, permission checks, or integrating with Laravel's Gate and Policy features. If the closure returns `false`, the menu item will not be rendered. Use this property to ensure users only see menu options relevant to their permissions or roles.
+The `is_allowed` property lets you specify a callable or custom `AllowStrategy` that determines whether a menu item should be visible. This is typically used for role-based access control, permission checks, or integrating with Laravel's Gate and Policy features. If the predicate returns `false`, the menu item will not be rendered. Use this property to ensure users only see menu options relevant to their permissions or roles.
 
-- **Type**: `callable`
+- **Type**: `callable | AllowStrategy`
 - **Example**: `'is_allowed' => fn() => auth()->user()?->isAdmin()`
 
-::: details Example: Using *Laravel Gate* for Menu Visibility
+::: warning CAUTION: Configuration Caching
+Closures in configuration files cannot be used with `php artisan config:cache`. For a cache-compatible alternative, see [Configuration Caching and Callables](#configuration-caching-and-callables).
+:::
+
+::: details Example 1: Using *Laravel Gate* for Menu Visibility
 
 You can use Laravel's Gate or Policy system within the `is_allowed` closure to control menu visibility based on user permissions. For example, to show a menu item only if the user is authorized:
 
@@ -586,6 +594,43 @@ You can use Laravel's Gate or Policy system within the `is_allowed` closure to c
 ```
 
 This ensures only authorized users see the relevant menu items.
+:::
+
+::: details Example 2: Using a Custom *AllowStrategy*
+
+You can define your own `AllowStrategy` class to encapsulate complex visibility logic for menu items. This approach is cache-friendly and works seamlessly with Laravel's configuration caching.
+
+::: code-group
+```php [app/Support/Menu/AllowStrategies/CanViewReports.php]
+<?php
+
+namespace App\Support\Menu\AllowStrategies;
+
+use DFSmania\LaradminLte\Support\Menu\Contracts\AllowStrategy;
+
+class CanViewReports implements AllowStrategy
+{
+    public function isAllowed(array $item): bool
+    {
+        return auth()->user()?->can('view-reports') ?? false;
+    }
+}
+```
+
+```php [config/ladmin/menu.php]
+use App\Support\Menu\AllowStrategies\CanViewReports;
+use DFSmania\LaradminLte\Support\Menu\Enums\MenuItemType;
+
+// Add this item to the desired menu placement.
+[
+    'type' => MenuItemType::LINK,
+    'label' => 'Reports',
+    'url' => 'reports',
+    'is_allowed' => new CanViewReports(),
+]
+```
+
+This approach encapsulates the visibility logic within a dedicated class, making it easier to test and maintain. It also ensures compatibility with Laravel's configuration caching, as the strategy instance can be reconstructed from the configuration export.
 :::
 
 ### *label*
@@ -708,6 +753,49 @@ The `url` property specifies the direct URL or path that a *LINK* menu item shou
 ::: danger CAUTION: Use Either `route` or `url`, Not Both!
 You must specify only one of `route` or `url` for a menu item, never both at the same time.
 :::
+
+## Configuration Caching and Callables
+
+When using `php artisan config:cache`, Laravel exports configuration as PHP code. Closures in configuration files cannot be reconstructed from that export, so the command fails. In such cases, for properties like `is_allowed` or `is_active`, use a serializable callable instead, such as a public static method on an autoloadable application class:
+
+::: code-group
+```php [config/ladmin/menu.php]
+use App\Support\Menu\MenuPredicates;
+use DFSmania\LaradminLte\Support\Menu\Enums\MenuItemType;
+
+// Add this item to the desired menu placement.
+[
+    'type' => MenuItemType::LINK,
+    'label' => 'Reports',
+    'url' => 'reports',
+    'is_allowed' => [MenuPredicates::class, 'canViewReports'],
+    'is_active' => [MenuPredicates::class, 'isReportsActive'],
+]
+```
+
+```php [app/Support/Menu/MenuPredicates.php]
+<?php
+
+namespace App\Support\Menu;
+
+class MenuPredicates
+{
+    public static function canViewReports(): bool
+    {
+        return auth()->user()?->can('view-reports') ?? false;
+    }
+
+    public static function isReportsActive(array $item): bool
+    {
+        return request()->is($item['url'], $item['url'].'/*');
+    }
+}
+```
+:::
+
+Both properties call the predicate when the menu is built, not when the configuration is cached. A callable may accept no arguments or the menu item's raw configuration array.
+
+Other cache-compatible forms include a public static method string such as `MenuPredicates::class.'::canViewReports'` and the fully qualified name of a function that is available when the menu is built. Not every callable is cache-compatible: invokable objects, object-method arrays, and `ActiveStrategy` or `AllowStrategy` instances in configuration must also be reconstructible from Laravel's PHP export (typically through `__set_state`). Ensure their classes are autoloadable and their exported state can be restored. Objects and closures created outside configuration files do not themselves become part of the configuration cache.
 
 ## Changing the Menu Programmatically
 
