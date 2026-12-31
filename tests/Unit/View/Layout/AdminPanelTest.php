@@ -214,6 +214,36 @@ class AdminPanelTest extends TestCase
         );
     }
 
+    public function test_it_adds_the_sidebar_indent_class_when_enabled(): void
+    {
+        config(['ladmin.main.sidebar.indent' => true]);
+
+        $panel = new AdminPanel;
+
+        $this->assertStringContainsString('nav-indent', $panel->bodyClasses);
+    }
+
+    public function test_it_adds_the_sidebar_compact_class_when_enabled(): void
+    {
+        config(['ladmin.main.sidebar.compact' => true]);
+
+        $panel = new AdminPanel;
+
+        $this->assertStringContainsString('nav-compact', $panel->bodyClasses);
+    }
+
+    public function test_it_adds_the_sidebar_without_hover_class_when_enabled(): void
+    {
+        config(['ladmin.main.sidebar.without_hover' => true]);
+
+        $panel = new AdminPanel;
+
+        $this->assertStringContainsString(
+            'sidebar-without-hover',
+            $panel->bodyClasses
+        );
+    }
+
     public function test_it_adds_the_compact_mode_class_when_enabled(): void
     {
         config(['ladmin.main.layout.compact_mode' => true]);
@@ -243,6 +273,9 @@ class AdminPanelTest extends TestCase
         config([
             'ladmin.main.sidebar.mini_sidebar' => false,
             'ladmin.main.sidebar.default_collapsed' => false,
+            'ladmin.main.sidebar.indent' => false,
+            'ladmin.main.sidebar.compact' => false,
+            'ladmin.main.sidebar.without_hover' => false,
             'ladmin.main.layout.compact_mode' => false,
             'ladmin.main.layout.fixed_sidebar' => false,
             'ladmin.main.layout.fixed_navbar' => false,
@@ -253,6 +286,14 @@ class AdminPanelTest extends TestCase
 
         $this->assertStringNotContainsString('sidebar-mini', $bodyClasses);
         $this->assertStringNotContainsString('sidebar-collapse', $bodyClasses);
+        $this->assertStringNotContainsString('nav-indent', $bodyClasses);
+        $this->assertStringNotContainsString('nav-compact', $bodyClasses);
+
+        $this->assertStringNotContainsString(
+            'sidebar-without-hover',
+            $bodyClasses
+        );
+
         $this->assertStringNotContainsString('compact-mode', $bodyClasses);
         $this->assertStringNotContainsString('layout-fixed', $bodyClasses);
         $this->assertStringNotContainsString('fixed-header', $bodyClasses);

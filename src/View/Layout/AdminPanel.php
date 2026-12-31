@@ -246,22 +246,11 @@ class AdminPanel extends Component
         // Initialize the CSS classes with the default layout classes. Class
         // 'user-select-none' is used to prevent text selection on the layout.
 
-        $classes = [
-            'user-select-none',
-            $this->getSidebarExpandBreakpointClass(),
-        ];
+        $classes = ['user-select-none'];
 
-        // Add the mini sidebar class if the feature is enabled.
+        // Merge the sidebar-related classes into the main body classes.
 
-        if (! empty(config('ladmin.main.sidebar.mini_sidebar', false))) {
-            $classes[] = 'sidebar-mini';
-        }
-
-        // Add the sidebar collapsed class if the feature is enabled.
-
-        if (! empty(config('ladmin.main.sidebar.default_collapsed', false))) {
-            $classes[] = 'sidebar-collapse';
-        }
+        $classes = array_merge($classes, $this->getSidebarRelatedClasses());
 
         // Add the compact mode class if the feature is enabled.
 
@@ -284,6 +273,51 @@ class AdminPanel extends Component
         }
 
         return implode(' ', $classes);
+    }
+
+    /**
+     * Gets the set of CSS classes related to the sidebar. This includes
+     * classes for mini sidebar, collapsed state, indentation, compact mode,
+     * and hover behavior.
+     *
+     * @return array<string>
+     */
+    protected function getSidebarRelatedClasses(): array
+    {
+        $classes = [$this->getSidebarExpandBreakpointClass()];
+
+        // Add the mini sidebar class if the feature is enabled.
+
+        if (! empty(config('ladmin.main.sidebar.mini_sidebar', false))) {
+            $classes[] = 'sidebar-mini';
+        }
+
+        // Add the sidebar collapsed class if the feature is enabled.
+
+        if (! empty(config('ladmin.main.sidebar.default_collapsed', false))) {
+            $classes[] = 'sidebar-collapse';
+        }
+
+        // Add the sidebar indentation class if the feature is enabled.
+
+        if (! empty(config('ladmin.main.sidebar.indent', false))) {
+            $classes[] = 'nav-indent';
+        }
+
+        // Add the compact mode class for the sidebar if the feature is enabled.
+
+        if (! empty(config('ladmin.main.sidebar.compact', false))) {
+            $classes[] = 'nav-compact';
+        }
+
+        // Add the hover behavior class for the sidebar if the feature is
+        // enabled.
+
+        if (! empty(config('ladmin.main.sidebar.without_hover', false))) {
+            $classes[] = 'sidebar-without-hover';
+        }
+
+        return $classes;
     }
 
     /**

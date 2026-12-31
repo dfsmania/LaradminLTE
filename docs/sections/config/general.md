@@ -338,12 +338,15 @@ The **sidebar** section provides full control over the behavior and appearance o
     'accordion' => false,
     'bootstrap_theme' => 'dark',
     'classes' => ['bg-body-secondary', 'shadow'],
+    'compact' => false,
     'default_collapsed' => false,
     'expand_breakpoint' => 'lg',
+    'indent' => true,
     'mini_sidebar' => true,
     'persistence' => false,
     'search_widget' => true,
     'treeview_animation_speed' => 300,
+    'without_hover' => false,
 ]
 ```
 :::
@@ -367,14 +370,18 @@ Sets the visual theme of the sidebar independently from the global layout. Use `
 - Type: `array<string>`
 - Example: `'classes' => ['bg-body-secondary', 'shadow']`
 
-An array of *CSS* classes applied to the sidebar container. These control visual styling such as background color and shadows using *Bootstrap* utility classes or custom styles. *AdminLTE v4* offers us some built-in classes that can be used here, such as:
-
-- `nav-indent`: Adds indentation to submenu items for better visual hierarchy.
-- `nav-compact`: Reduces padding and margins for a more compact sidebar design.
+An array of *CSS* classes applied to the sidebar container. These control visual styling such as background color and shadows using *Bootstrap* utility classes or custom styles.
 
 ::: tip TIP: Try AdminLTE v4 Theme Tool
 You can experiment with different sidebar styles using the [AdminLTE v4 Theme Tool](https://adminlte.io/themes/v4/generate/theme.html). This interactive tool lets you preview and select *Bootstrap* classes for your sidebar, making it easy to customize the appearance before applying the classes to your configuration.
 :::
+
+### *compact*:
+
+- Type: `bool`
+- Example: `'compact' => false`
+
+When enabled (`true`), the sidebar will use a more compact layout, reducing padding and margins for a denser presentation of menu items.
 
 ### *default_collapsed*:
 
@@ -389,6 +396,13 @@ If set to `true`, the sidebar will be collapsed by default when the page loads. 
 - Example: `'expand_breakpoint' => 'lg'`
 
 Determines the *Bootstrap* breakpoint at which the sidebar automatically expands or collapses. Below the specified size, the sidebar may be hidden or minimized for responsive behavior.
+
+### *indent*:
+
+- Type: `bool`
+- Example: `'indent' => true`
+
+When enabled (`true`), submenu items in the sidebar will be indented to create a clearer visual hierarchy, making it easier to distinguish between parent and child menu items.
 
 ### *mini_sidebar*:
 
@@ -417,6 +431,13 @@ Determines whether the sidebar search widget is enabled. If set to `true`, a sea
 - Example: `'treeview_animation_speed' => 300`
 
 Specifies the duration (in *milliseconds*) of the expand/collapse animation for sidebar **treeview menus**. Adjust this value to control how quickly submenu items appear or disappear when toggling treeview sections. Higher values result in slower, smoother transitions, while lower values make the animation faster.
+
+### *without_hover*:
+
+- Type: `bool`
+- Example: `'without_hover' => false`
+
+When enabled (`true`), the mini sidebar will not expand on hover, providing a more static visual experience.
 
 ## Footer
 

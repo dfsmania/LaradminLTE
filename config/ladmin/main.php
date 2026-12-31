@@ -188,11 +188,12 @@ return [
         'bootstrap_theme' => 'dark',
 
         // A list of additional CSS classes applied to the sidebar, typically
-        // used to configure its background color and styling. You can use some
-        // built-in classes here, such as 'nav-indent' to add indentation to
-        // child menu items, or 'nav-compact' to reduce the vertical spacing
-        // between menu items.
-        'classes' => ['bg-body-secondary', 'nav-indent', 'shadow'],
+        // used to configure its background color and styling.
+        'classes' => ['bg-body-secondary', 'shadow'],
+
+        // Toggles the compact mode for the sidebar. When enabled, the sidebar
+        // will have reduced vertical spacing between menu items.
+        'compact' => false,
 
         // Determines if the sidebar should be collapsed by default when the
         // page loads. This is useful for creating a cleaner interface or
@@ -202,6 +203,9 @@ return [
         // The Bootstrap breakpoint at which the sidebar automatically expands
         // or fully collapses. Valid options are: 'sm', 'md', 'lg', 'xl', 'xxl'.
         'expand_breakpoint' => 'lg',
+
+        // Toggles the indentation of child menu items in the sidebar.
+        'indent' => true,
 
         // Toggles the mini sidebar feature. When enabled, and it is manually
         // collapsed, the sidebar shrinks to a compact size displaying icons
@@ -221,6 +225,9 @@ return [
         // The animation speed in milliseconds to use when toggling a sidebar
         // treeview menu between expanded and collapsed states.
         'treeview_animation_speed' => 300,
+
+        // Disables the hover effect on the mini sidebar when set to true.
+        'without_hover' => false,
     ],
 
     /*
